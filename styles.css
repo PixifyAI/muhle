@@ -780,6 +780,230 @@ body {
   font-weight: 600;
 }
 
+/* ---------- Online Multiplayer Card ---------- */
+.inline-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+  background: var(--gold);
+}
+
+.inline-dot.connected {
+  background: var(--emerald);
+  box-shadow: 0 0 6px rgba(72, 184, 133, 0.8);
+}
+
+.inline-dot.waiting {
+  background: var(--gold);
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+.inline-dot.disconnected {
+  background: var(--crimson);
+}
+
+.online-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-color: rgba(232, 184, 91, 0.34);
+}
+
+.online-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.online-card-header h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+}
+
+.online-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(72, 184, 133, 0.16);
+  color: #7ee8b7;
+  border: 1px solid rgba(72, 184, 133, 0.38);
+}
+
+.online-badge.waiting {
+  background: rgba(232, 184, 91, 0.15);
+  color: var(--gold-bright);
+  border-color: rgba(232, 184, 91, 0.35);
+}
+
+.online-badge.disconnected {
+  background: rgba(228, 86, 73, 0.18);
+  color: #ff9c93;
+  border-color: rgba(228, 86, 73, 0.42);
+}
+
+.online-lobby,
+.online-active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.online-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.online-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.online-divider::before,
+.online-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(212, 175, 114, 0.18);
+}
+
+.join-row {
+  display: flex;
+  gap: 6px;
+}
+
+.code-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 175, 114, 0.28);
+  background: rgba(14, 9, 6, 0.6);
+  color: var(--text-primary);
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.code-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(232, 184, 91, 0.2);
+}
+
+.code-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.online-error {
+  margin: 0;
+  font-size: 0.79rem;
+  color: #ff9c93;
+  line-height: 1.35;
+}
+
+.room-code-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 10px;
+  border-radius: 11px;
+  background: rgba(14, 9, 6, 0.56);
+  border: 1px dashed rgba(232, 184, 91, 0.46);
+}
+
+.room-code-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.room-code-value {
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  user-select: all;
+}
+
+.copy-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.copy-actions .secondary-btn {
+  padding: 7px 8px;
+  font-size: 0.78rem;
+}
+
+.rematch-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(232, 184, 91, 0.14);
+  border: 1px solid rgba(232, 184, 91, 0.42);
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+}
+
+.compact-btn {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.danger-text {
+  color: #ff9a91;
+}
+
+.danger-text:hover {
+  color: #ffc5bf;
+  background: rgba(228, 86, 73, 0.14);
+}
+
+.status-dot.online-wait {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(232, 184, 91, 0.7);
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+.status-dot.online-off {
+  background: var(--crimson);
+}
+
 /* ---------- Game Over Overlay ---------- */
 .gameover-overlay {
   position: absolute;

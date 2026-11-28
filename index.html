@@ -32,6 +32,10 @@
         <div class="segmented" role="group" aria-label="Game Mode">
           <button id="btn-mode-ai" class="seg-btn active" type="button">vs AI</button>
           <button id="btn-mode-local" class="seg-btn" type="button">2 Players</button>
+          <button id="btn-mode-online" class="seg-btn" type="button">
+            <span id="online-mode-dot" class="inline-dot hidden" aria-hidden="true"></span>
+            <span id="lbl-mode-online">Online</span>
+          </button>
         </div>
 
         <div id="difficulty-group" class="segmented" role="group" aria-label="AI Difficulty">
@@ -83,6 +87,52 @@
               <span id="lbl-white-captured" class="stat-label">Captured</span>
               <strong id="white-captured-count">0</strong>
             </div>
+          </div>
+        </section>
+
+        <!-- Online Room Card (shown in Online mode) -->
+        <section id="online-card" class="panel-card online-card hidden" aria-live="polite">
+          <div class="online-card-header">
+            <h3 id="lbl-online-title">Play with a Friend</h3>
+            <span id="online-badge" class="online-badge hidden">P2P</span>
+          </div>
+
+          <!-- Lobby state: Create or Join -->
+          <div id="online-lobby" class="online-lobby">
+            <p id="lbl-online-hint" class="online-hint">Create a room and share the code or link with your friend.</p>
+            <button id="btn-create-room" class="primary-btn full-width" type="button">Create Room</button>
+            <div class="online-divider"><span id="lbl-or-join">or join with a code</span></div>
+            <form id="join-room-form" class="join-row">
+              <input
+                id="input-room-code"
+                class="code-input"
+                type="text"
+                maxlength="9"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="K7M-4Q2"
+                aria-label="Room Code"
+              />
+              <button id="btn-join-room" class="secondary-btn" type="submit">Join</button>
+            </form>
+            <p id="online-error" class="online-error hidden"></p>
+          </div>
+
+          <!-- Active Room state: Code + Copy + Leave -->
+          <div id="online-active" class="online-active hidden">
+            <div class="room-code-box">
+              <span id="lbl-room-code" class="room-code-label">Room Code</span>
+              <strong id="room-code-display" class="room-code-value">--- ---</strong>
+            </div>
+            <div class="copy-actions">
+              <button id="btn-copy-code" class="secondary-btn" type="button">Copy Code</button>
+              <button id="btn-copy-link" class="secondary-btn" type="button">Copy Invite Link</button>
+            </div>
+            <div id="rematch-alert" class="rematch-alert hidden">
+              <span id="rematch-alert-text">Friend wants a rematch!</span>
+              <button id="btn-accept-rematch" class="primary-btn compact-btn" type="button">Accept</button>
+            </div>
+            <button id="btn-leave-room" class="ghost-btn full-width danger-text" type="button">Leave Room</button>
           </div>
         </section>
 
@@ -220,6 +270,9 @@
           <button id="btn-hint" class="action-btn" type="button">
             <span>✦</span> <span id="lbl-hint">Hint</span>
           </button>
+          <button id="btn-resign" class="action-btn hidden" type="button">
+            <span>⚑</span> <span id="lbl-resign">Resign</span>
+          </button>
           <button id="btn-new-game" class="action-btn accent" type="button">
             <span>↻</span> <span id="lbl-new-game">New Game</span>
           </button>
@@ -289,11 +342,14 @@
     </div>
   </div>
 
+  <!-- PeerJS WebRTC signaling library for online play anywhere (Vercel / static hosting) -->
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
   <!-- Load scripts in dependency order (works both via file:// and HTTP) -->
   <script src="src/engine.js"></script>
   <script src="src/ai.js"></script>
   <script src="src/sound.js"></script>
   <script src="src/i18n.js"></script>
+  <script src="src/net.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>

@@ -1,9 +1,13 @@
 # Mühle (Nine Men's Morris)
 
-A classic German two-player strategy board game (**Mühle** / **Nine Men's Morris**) built with zero dependencies, featuring a handcrafted walnut-and-maple SVG board, an alpha-beta AI opponent, procedural wooden sound effects, and a bilingual English / Deutsch interface.
+A classic German two-player strategy board game (**Mühle** / **Nine Men's Morris**) built with zero build step, featuring a handcrafted walnut-and-maple SVG board, online multiplayer by room code, an alpha-beta AI opponent, procedural wooden sound effects, and a bilingual English / Deutsch interface.
 
 ## Features
 
+- **Play Online with a Friend (Room Code or Invite Link)**:
+  - Click **Online → Create Room** to generate a 6-character code (e.g. `K7M-4Q2`) and copyable invite link (`?room=K7M4Q2`).
+  - Uses **WebRTC peer-to-peer (PeerJS)** so it works directly on **Vercel** static hosting with zero backend database needed, plus an automatic built-in HTTP/SSE room relay fallback when running `server.js` locally.
+  - Real-time move sync, slide/fly animations, resign, and mutual rematch / side-swap support.
 - **Authentic Mühle Rules**:
   - 3 concentric squares, 24 intersections (`a1`–`g7`), 9 stones per player.
   - All three phases: **Placing (*Setzphase*)**, **Moving (*Zugphase*)**, and toggleable **Flying (*Sprungphase*)** when down to 3 stones.
@@ -13,13 +17,15 @@ A classic German two-player strategy board game (**Mühle** / **Nine Men's Morri
   - 3 AI difficulty levels (**Casual**, **Club**, **Master**) powered by iterative-deepening minimax with alpha-beta pruning.
   - Play as White or Black, with in-game **Hint** and **Undo** (`Ctrl+Z`).
 - **Crafted UI & Audio**:
-  - Interactive SVG wooden board with lathe-turned stones, smooth slide/fly animations, glowing mill beams, and move history in algebraic notation.
+  - Interactive SVG wooden board with lathe-turned stones, smooth animations, glowing mill beams, and move history in algebraic notation.
   - Procedural Web Audio wooden percussion and mill chime (muteable).
   - Instant **English / Deutsch** language switcher and built-in Rules modal.
 
-## Getting Started
+## Deploy to Vercel
 
-Open `index.html` directly in your browser, or run the built-in static server:
+Import this GitHub repository in Vercel and deploy directly — no build command or environment variables required (`vercel.json` is preconfigured).
+
+## Local Development
 
 ```bash
 npm start
