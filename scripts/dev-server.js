@@ -6,7 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT || 4173);
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -18,7 +18,7 @@ const MIME = {
 };
 
 /* ==========================================================================
-   In-Memory Room Relay (HTTP + SSE) — Zero external dependencies
+   In-Memory Room Relay (HTTP + SSE) — Local Dev & LAN Server
    ========================================================================== */
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const ROOM_TTL_MS = 1000 * 60 * 60; // 1 hour idle cleanup
@@ -109,7 +109,6 @@ function cleanupRoom(code) {
   rooms.delete(code);
 }
 
-// Periodic cleanup of stale rooms
 const cleanupInterval = setInterval(() => {
   const now = Date.now();
   for (const [code, room] of rooms.entries()) {
@@ -127,7 +126,6 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 200, { ok: true, relay: true, rooms: rooms.size });
   }
 
-  // POST /api/rooms — Host creates a room
   if (req.method === 'POST' && pathname === '/api/rooms') {
     let body = {};
     try {
@@ -156,7 +154,6 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 201, { code, clientId, role: 'host' });
   }
 
-  // Match /api/rooms/:code/:action
   const match = pathname.match(/^\/api\/rooms\/([A-Za-z0-9-]+)\/(join|events|send|leave)$/);
   if (!match) {
     return sendJson(res, 404, { error: 'Not found' });
@@ -196,13 +193,11 @@ async function handleApi(req, res, urlObj) {
     res.write(': connected\n\n');
     client.res = res;
 
-    // Flush queued events
     while (client.queue.length > 0) {
       const item = client.queue.shift();
       sseWrite(res, item.eventName, item.data);
     }
 
-    // If both players are present, notify both once that peer has joined
     if (room.clients.size === 2 && !room.notifiedJoin) {
       room.notifiedJoin = true;
       const other = getOtherClient(room, clientId);

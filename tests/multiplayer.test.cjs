@@ -2,7 +2,7 @@
 
 const assert = require('assert');
 const http = require('http');
-const { createServer } = require('../server.js');
+const { createServer } = require('../scripts/dev-server.js');
 const Net = require('../src/net.js');
 
 let passed = 0;

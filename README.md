@@ -6,7 +6,7 @@ A classic German two-player strategy board game (**Mühle** / **Nine Men's Morri
 
 - **Play Online with a Friend (Room Code or Invite Link)**:
   - Click **Online → Create Room** to generate a 6-character code (e.g. `K7M-4Q2`) and copyable invite link (`?room=K7M4Q2`).
-  - Uses **WebRTC peer-to-peer (PeerJS)** so it works directly on **Vercel** static hosting with zero backend database needed, plus an automatic built-in HTTP/SSE room relay fallback when running `server.js` locally.
+  - Uses **WebRTC peer-to-peer (PeerJS)** so it works directly on **Vercel** static hosting with zero backend database needed, plus an automatic built-in HTTP/SSE room relay fallback when running `npm start` locally.
   - Real-time move sync, slide/fly animations, resign, and mutual rematch / side-swap support.
 - **Authentic Mühle Rules**:
   - 3 concentric squares, 24 intersections (`a1`–`g7`), 9 stones per player.

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Mühle (Nine Men's Morris) — Classic German strategy board game",
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/dev-server.js",
     "test": "node tests/engine.test.cjs && node tests/multiplayer.test.cjs"
   }
 }
