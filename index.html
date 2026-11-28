@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mühle — Nine Men's Morris</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect x="3" y="3" width="30" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <rect x="9.5" y="9.5" width="17" height="17" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="15" y="15" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="18" y1="3" x2="18" y2="15" stroke="currentColor" stroke-width="1.6" />
+            <line x1="18" y1="21" x2="18" y2="33" stroke="currentColor" stroke-width="1.6" />
+            <line x1="3" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.6" />
+            <line x1="21" y1="18" x2="33" y2="18" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="app-title">Mühle</h1>
+          <p id="app-subtitle" class="subtitle">Nine Men's Morris</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" aria-label="Game Mode">
+          <button id="btn-mode-ai" class="seg-btn active" type="button">vs AI</button>
+          <button id="btn-mode-local" class="seg-btn" type="button">2 Players</button>
+        </div>
+
+        <div id="difficulty-group" class="segmented" role="group" aria-label="AI Difficulty">
+          <button class="seg-btn" data-diff="easy" type="button">Casual</button>
+          <button class="seg-btn active" data-diff="medium" type="button">Club</button>
+          <button class="seg-btn" data-diff="hard" type="button">Master</button>
+        </div>
+
+        <div class="icon-actions">
+          <button id="btn-lang" class="pill-btn" type="button" title="Switch language">DE</button>
+          <button id="btn-sound" class="pill-btn" type="button" aria-label="Toggle sound" title="Sound On">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-rules" class="pill-btn" type="button">Rules</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Stage -->
+    <main class="stage">
+      <!-- Left Sidebar: White Player & Game Options -->
+      <aside class="side-panel left-panel">
+        <section id="card-white" class="player-card active" aria-live="polite">
+          <div class="player-header">
+            <div class="player-identity">
+              <span class="stone-swatch stone-white" aria-hidden="true"></span>
+              <div>
+                <h2 id="white-name">White</h2>
+                <span id="white-role" class="role-tag">You</span>
+              </div>
+            </div>
+            <span id="white-phase" class="phase-badge">Placing</span>
+          </div>
+
+          <div class="tray-section">
+            <div class="tray-label">
+              <span id="lbl-white-reserve">In Hand</span>
+              <strong id="white-unplaced-count">9</strong>
+            </div>
+            <div id="white-tray" class="stone-tray" aria-label="White stones in hand"></div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span id="lbl-white-board" class="stat-label">On Board</span>
+              <strong id="white-board-count">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="lbl-white-captured" class="stat-label">Captured</span>
+              <strong id="white-captured-count">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Match Settings Card -->
+        <section class="panel-card settings-card">
+          <div id="row-play-as" class="setting-row">
+            <span id="lbl-play-as">Play as</span>
+            <div class="segmented compact">
+              <button id="btn-side-white" class="seg-btn active" type="button">White</button>
+              <button id="btn-side-black" class="seg-btn" type="button">Black</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span id="lbl-flying-rule">Flying at 3 pieces</span>
+            <input id="chk-flying" type="checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span id="lbl-coords">Coordinates</span>
+            <input id="chk-coords" type="checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </section>
+      </aside>
+
+      <!-- Center: Wooden Mühle Board -->
+      <section class="board-column">
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          <span id="status-dot" class="status-dot white"></span>
+          <span id="status-text">White to place a piece</span>
+        </div>
+
+        <div class="board-frame">
+          <div id="mill-toast" class="mill-toast" aria-hidden="true">Mühle!</div>
+          <svg
+            id="muhle-board"
+            class="muhle-svg"
+            viewBox="0 0 600 600"
+            role="application"
+            aria-label="Mühle game board"
+          >
+            <defs>
+              <!-- Warm maple/birch inlaid wood surface gradient -->
+              <linearGradient id="wood-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ebd3ae" />
+                <stop offset="50%" stop-color="#dfbe8e" />
+                <stop offset="100%" stop-color="#d2aa74" />
+              </linearGradient>
+
+              <!-- Outer walnut frame gradient -->
+              <linearGradient id="walnut-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5e3c24" />
+                <stop offset="48%" stop-color="#452917" />
+                <stop offset="100%" stop-color="#311c0f" />
+              </linearGradient>
+
+              <!-- Subtle woodgrain texture pattern -->
+              <pattern id="wood-grain" width="120" height="60" patternUnits="userSpaceOnUse">
+                <path d="M0 10 Q30 7 60 11 T120 9" fill="none" stroke="#8a5a2b" stroke-opacity="0.065" stroke-width="1.2" />
+                <path d="M0 26 Q40 29 80 24 T120 27" fill="none" stroke="#6e4219" stroke-opacity="0.05" stroke-width="1" />
+                <path d="M0 44 Q35 41 75 46 T120 42" fill="none" stroke="#9e6d3b" stroke-opacity="0.06" stroke-width="1.4" />
+              </pattern>
+
+              <!-- Cream Maple / Ivory Stone -->
+              <radialGradient id="piece-white-grad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fffdf8" />
+                <stop offset="58%" stop-color="#f2e4cb" />
+                <stop offset="92%" stop-color="#d2ba92" />
+                <stop offset="100%" stop-color="#b5976c" />
+              </radialGradient>
+
+              <!-- Deep Walnut / Ebony Stone -->
+              <radialGradient id="piece-black-grad" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#57473e" />
+                <stop offset="45%" stop-color="#2c221d" />
+                <stop offset="88%" stop-color="#17110e" />
+                <stop offset="100%" stop-color="#0a0706" />
+              </radialGradient>
+
+              <!-- Drop shadow for stones -->
+              <filter id="piece-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#1a0f08" flood-opacity="0.48" />
+              </filter>
+
+              <!-- Lifted shadow when selected / flying -->
+              <filter id="piece-lifted-shadow" x="-40%" y="-40%" width="180%" height="190%">
+                <feDropShadow dx="0" dy="10" stdDeviation="5.5" flood-color="#1a0f08" flood-opacity="0.56" />
+              </filter>
+
+              <!-- Warm gold glow for formed mills -->
+              <filter id="mill-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Board Layers rendered cleanly in z-order -->
+            <g id="layer-board-base"></g>
+            <g id="layer-coords"></g>
+            <g id="layer-lines"></g>
+            <g id="layer-mills"></g>
+            <g id="layer-lastmove"></g>
+            <g id="layer-nodes"></g>
+            <g id="layer-pieces"></g>
+            <g id="layer-anim"></g>
+            <g id="layer-hints"></g>
+            <g id="layer-hit"></g>
+          </svg>
+
+          <!-- Victory / Draw Overlay -->
+          <div id="gameover-overlay" class="gameover-overlay hidden" role="dialog" aria-modal="true">
+            <div class="gameover-card">
+              <div id="gameover-crest" class="gameover-crest"></div>
+              <h2 id="gameover-title">White Wins!</h2>
+              <p id="gameover-reason">Black has fewer than 3 pieces remaining.</p>
+              <div class="gameover-actions">
+                <button id="btn-rematch" class="primary-btn" type="button">Play Again</button>
+                <button id="btn-swap-rematch" class="secondary-btn" type="button">Swap Sides</button>
+                <button id="btn-inspect-board" class="ghost-btn" type="button">Inspect Board</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+          <button id="btn-undo" class="action-btn" type="button" disabled>
+            <span>↶</span> <span id="lbl-undo">Undo</span>
+          </button>
+          <button id="btn-hint" class="action-btn" type="button">
+            <span>✦</span> <span id="lbl-hint">Hint</span>
+          </button>
+          <button id="btn-new-game" class="action-btn accent" type="button">
+            <span>↻</span> <span id="lbl-new-game">New Game</span>
+          </button>
+        </div>
+        <div id="hint-banner" class="hint-banner hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- Right Sidebar: Black Player & Move History -->
+      <aside class="side-panel right-panel">
+        <section id="card-black" class="player-card" aria-live="polite">
+          <div class="player-header">
+            <div class="player-identity">
+              <span class="stone-swatch stone-black" aria-hidden="true"></span>
+              <div>
+                <h2 id="black-name">Black</h2>
+                <span id="black-role" class="role-tag">AI · Club</span>
+              </div>
+            </div>
+            <span id="black-phase" class="phase-badge">Placing</span>
+          </div>
+
+          <div class="tray-section">
+            <div class="tray-label">
+              <span id="lbl-black-reserve">In Hand</span>
+              <strong id="black-unplaced-count">9</strong>
+            </div>
+            <div id="black-tray" class="stone-tray" aria-label="Black stones in hand"></div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span id="lbl-black-board" class="stat-label">On Board</span>
+              <strong id="black-board-count">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="lbl-black-captured" class="stat-label">Captured</span>
+              <strong id="black-captured-count">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Move History Card -->
+        <section class="panel-card history-card">
+          <div class="history-header">
+            <h3 id="lbl-move-log">Move History</h3>
+            <span id="move-counter" class="move-counter">0</span>
+          </div>
+          <div id="move-history" class="move-history">
+            <p id="empty-history" class="empty-history">Place your first stone on any intersection.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rules-modal-title">How to Play Mühle (Nine Men’s Morris)</h2>
+        <button id="btn-close-rules" class="icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="rules-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-close-rules-footer" class="primary-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load scripts in dependency order (works both via file:// and HTTP) -->
+  <script src="src/engine.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
